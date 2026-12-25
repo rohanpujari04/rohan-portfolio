@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070914">
+  <meta name="description" content="Rohan Pujari — Aspiring Data Analyst and Data Science enthusiast. Explore Python, SQL, Power BI and analytics projects.">
+  <title>Rohan Pujari | Data Analyst & Data Science Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = { theme: { extend: {
+      fontFamily: { sans: ['Plus Jakarta Sans','sans-serif'], tech: ['Space Grotesk','sans-serif'], mono: ['JetBrains Mono','monospace'] },
+      colors: { ink:'#070914', panel:'#111526', cyan:'#54d6ff', violet:'#b18cff', pink:'#ff7da8' }
+    }}}
+  </script>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body { margin:0; background:#070914; color:#eef2ff; font-family:'Plus Jakarta Sans',sans-serif; overflow-x:hidden; }
+    .ambient { position:fixed; inset:0; z-index:-2; overflow:hidden; background:#070914; pointer-events:none; }
+    .orb { position:absolute; border-radius:50%; filter:blur(95px); opacity:.2; animation:float 20s ease-in-out infinite alternate; }
+    .orb.a { width:450px;height:450px;left:-130px;top:-100px;background:#168bd4; }
+    .orb.b { width:480px;height:480px;right:-160px;top:24%;background:#7138b8;animation-duration:25s; }
+    .orb.c { width:450px;height:450px;left:25%;bottom:-240px;background:#116b88;animation-duration:23s; }
+    @keyframes float { to { transform:translate(35px,45px) scale(1.08); } }
+    .dot-grid { position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.23;background-image:radial-gradient(rgba(255,255,255,.12) 1px,transparent 1px);background-size:30px 30px; }
+    .glass { background:linear-gradient(135deg,rgba(255,255,255,.065),rgba(255,255,255,.018)),rgba(13,17,32,.78); border:1px solid rgba(255,255,255,.12); backdrop-filter:blur(22px); -webkit-backdrop-filter:blur(22px); box-shadow:0 18px 48px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.06); border-radius:22px; }
+    .glass:hover { border-color:rgba(84,214,255,.38); box-shadow:0 20px 45px rgba(0,0,0,.28),0 0 24px rgba(84,214,255,.07); }
+    .gradient-text { background:linear-gradient(110deg,#fff 10%,#54d6ff 50%,#b18cff 88%);-webkit-background-clip:text;background-clip:text;color:transparent; }
+    .primary-btn { background:linear-gradient(120deg,rgba(84,214,255,.22),rgba(177,140,255,.22));border:1px solid rgba(130,220,255,.42);transition:.25s; }
+    .primary-btn:hover { transform:translateY(-2px);background:linear-gradient(120deg,rgba(84,214,255,.34),rgba(177,140,255,.32));box-shadow:0 10px 30px rgba(84,214,255,.13); }
+    .eyebrow { font:500 11px 'JetBrains Mono',monospace;letter-spacing:.19em;text-transform:uppercase;color:#54d6ff; }
+    .tag { display:inline-flex;align-items:center;padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.035);color:#cbd5e1;font:11px 'JetBrains Mono',monospace; }
+    .section { scroll-margin-top:100px; }
+    .nav-link { color:#aab4ca;transition:.2s; }
+    .nav-link:hover,.nav-link.active { color:#54d6ff; }
+    .project-card { transition:transform .25s ease,border-color .25s ease; }
+    .project-card:hover { transform:translateY(-5px); }
+    .project-visual { min-height:170px;background:linear-gradient(135deg,rgba(84,214,255,.12),rgba(177,140,255,.12)); }
+    .skill-bar { height:5px;border-radius:999px;background:rgba(255,255,255,.09);overflow:hidden; }
+    .skill-bar span { display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#54d6ff,#b18cff); }
+    .reveal { opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease; }
+    .reveal.visible { opacity:1;transform:translateY(0); }
+    .mobile-nav { background:rgba(12,16,29,.92);backdrop-filter:blur(18px); }
+    input,textarea { color:#f8fafc; }
+    input:focus,textarea:focus { outline:none;border-color:rgba(84,214,255,.65)!important;box-shadow:0 0 0 3px rgba(84,214,255,.08); }
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none!important;scroll-behavior:auto!important;transition:none!important; } .reveal{opacity:1;transform:none;} }
+  </style>
+</head>
+<body class="antialiased">
+  <div class="ambient"><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div></div><div class="dot-grid"></div>
+
+  <header class="fixed top-0 inset-x-0 z-50 px-3 sm:px-6 pt-3">
+    <div class="glass max-w-6xl mx-auto px-4 sm:px-6 h-[66px] flex items-center justify-between">
+      <a href="#home" class="flex items-center gap-3 min-w-0" aria-label="Rohan Pujari home">
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center border border-cyan/30 bg-cyan/10 text-cyan"><i class="fa-solid fa-chart-line"></i></div>
+        <div class="leading-tight"><span class="font-tech font-bold text-white block">ROHAN PUJARI</span><span class="font-mono text-[9px] tracking-widest text-cyan">DATA & ANALYTICS</span></div>
+      </a>
+      <nav class="hidden lg:flex items-center gap-6 text-xs font-semibold">
+        <a class="nav-link" href="#about">About</a><a class="nav-link" href="#skills">Skills</a><a class="nav-link" href="#projects">Projects</a><a class="nav-link" href="#education">Education</a><a class="nav-link" href="#contact">Contact</a>
+      </nav>
+      <a href="#contact" class="primary-btn rounded-full px-4 py-2 text-xs font-bold flex items-center gap-2">Let's Connect <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i></a>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="section min-h-screen flex items-center pt-32 pb-20 px-5 sm:px-8 lg:px-12">
+      <div class="max-w-6xl mx-auto w-full grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-7 reveal">
+          <div class="inline-flex items-center gap-2 rounded-full glass px-4 py-2 text-xs text-slate-300 mb-7"><span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Aspiring Data Analyst · Open to Opportunities</div>
+          <p class="eyebrow mb-4">Turning data into decisions</p>
+          <h1 class="font-tech font-bold text-5xl sm:text-6xl xl:text-7xl leading-[1.06] tracking-tight">Hello, I'm<br><span class="gradient-text">Rohan Pujari.</span></h1>
+          <h2 class="font-tech text-xl sm:text-2xl text-slate-200 mt-5">Data Analyst <span class="text-slate-500">&</span> Data Science Enthusiast</h2>
+          <p class="text-slate-400 leading-7 max-w-2xl mt-5 text-sm sm:text-base">I enjoy transforming raw data into meaningful insights using Python, SQL, Excel and Power BI. I’m building practical analytics projects focused on data cleaning, exploratory analysis, visualization and clear business storytelling.</p>
+          <div class="flex flex-wrap gap-3 mt-8">
+            <a href="#projects" class="primary-btn rounded-xl px-6 py-3 font-bold text-sm flex items-center gap-2"><i class="fa-solid fa-layer-group"></i> Explore Projects</a>
+            <a href="#contact" class="glass rounded-xl px-6 py-3 font-bold text-sm flex items-center gap-2 hover:text-cyan"><i class="fa-regular fa-paper-plane"></i> Contact Me</a>
+          </div>
+          <div class="flex flex-wrap gap-2 mt-8"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">Power BI</span><span class="tag">Excel</span><span class="tag">Pandas</span></div>
+        </div>
+        <div class="lg:col-span-5 reveal">
+          <div class="glass p-5 sm:p-7 max-w-md mx-auto relative overflow-hidden">
+            <div class="absolute -right-16 -top-16 w-48 h-48 rounded-full bg-cyan/10 blur-3xl"></div>
+            <div class="flex items-center justify-between mb-6"><span class="font-mono text-xs text-slate-400">ANALYTICS WORKSPACE</span><span class="flex gap-1.5"><i class="w-2 h-2 rounded-full bg-rose-400"></i><i class="w-2 h-2 rounded-full bg-amber-300"></i><i class="w-2 h-2 rounded-full bg-emerald-400"></i></span></div>
+            <div class="grid grid-cols-2 gap-3 relative">
+              <div class="rounded-2xl p-4 bg-white/[.035] border border-white/[.08]"><i class="fa-brands fa-python text-cyan text-xl"></i><p class="font-tech font-bold text-2xl mt-4">Python</p><p class="text-xs text-slate-500 mt-1">Analysis & automation</p></div>
+              <div class="rounded-2xl p-4 bg-white/[.035] border border-white/[.08]"><i class="fa-solid fa-database text-violet text-xl"></i><p class="font-tech font-bold text-2xl mt-4">SQL</p><p class="text-xs text-slate-500 mt-1">Query & explore data</p></div>
+              <div class="rounded-2xl p-4 bg-white/[.035] border border-white/[.08]"><i class="fa-solid fa-chart-column text-emerald-300 text-xl"></i><p class="font-tech font-bold text-2xl mt-4">Power BI</p><p class="text-xs text-slate-500 mt-1">Interactive reporting</p></div>
+              <div class="rounded-2xl p-4 bg-white/[.035] border border-white/[.08]"><i class="fa-solid fa-file-excel text-amber-300 text-xl"></i><p class="font-tech font-bold text-2xl mt-4">Excel</p><p class="text-xs text-slate-500 mt-1">Organize & summarize</p></div>
+            </div>
+            <div class="mt-4 rounded-2xl border border-cyan/15 bg-cyan/[.04] p-4 flex items-center gap-3"><div class="w-10 h-10 rounded-xl bg-cyan/10 text-cyan flex items-center justify-center"><i class="fa-solid fa-magnifying-glass-chart"></i></div><div><p class="text-sm font-bold">Curiosity backed by data</p><p class="text-xs text-slate-400 mt-1">Clean · Analyze · Visualize · Explain</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section py-20 px-5 sm:px-8 lg:px-12">
+      <div class="max-w-6xl mx-auto grid lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-4 reveal"><p class="eyebrow mb-3">A little about me</p><h2 class="font-tech font-bold text-3xl sm:text-4xl">Curious mind.<br><span class="gradient-text">Analytical approach.</span></h2></div>
+        <div class="lg:col-span-8 glass p-6 sm:p-8 reveal">
+          <p class="text-slate-300 leading-7 text-sm sm:text-base">I’m an aspiring Data Analyst with a BBACA background and currently developing my skills in Data Science. I like exploring datasets, finding patterns, and presenting results in a way that helps people make better decisions. My learning approach is hands-on: I practice with real datasets and build end-to-end projects using Python and Power BI.</p>
+          <div class="grid sm:grid-cols-3 gap-4 mt-7">
+            <div class="rounded-xl bg-white/[.035] p-4 border border-white/[.07]"><i class="fa-solid fa-broom text-cyan"></i><h3 class="font-bold mt-3 text-sm">Data Preparation</h3><p class="text-xs text-slate-500 mt-2 leading-5">Cleaning, validation and structured datasets.</p></div>
+            <div class="rounded-xl bg-white/[.035] p-4 border border-white/[.07]"><i class="fa-solid fa-chart-pie text-violet"></i><h3 class="font-bold mt-3 text-sm">Exploratory Analysis</h3><p class="text-xs text-slate-500 mt-2 leading-5">Finding trends, patterns and useful metrics.</p></div>
+            <div class="rounded-xl bg-white/[.035] p-4 border border-white/[.07]"><i class="fa-solid fa-display text-emerald-300"></i><h3 class="font-bold mt-3 text-sm">Data Storytelling</h3><p class="text-xs text-slate-500 mt-2 leading-5">Turning findings into clear visual reports.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="section py-20 px-5 sm:px-8 lg:px-12">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-12 reveal"><p class="eyebrow mb-3">My toolkit</p><h2 class="font-tech font-bold text-3xl sm:text-5xl">Skills & Technologies</h2><p class="text-slate-400 text-sm mt-4">Tools I’m learning and applying through hands-on practice and projects.</p></div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <article class="glass p-6 reveal"><div class="w-11 h-11 rounded-xl bg-cyan/10 text-cyan flex items-center justify-center text-xl"><i class="fa-brands fa-python"></i></div><h3 class="font-tech font-bold text-lg mt-4">Python</h3><p class="text-xs text-slate-400 mt-2 leading-5">Pandas, NumPy, data cleaning, exploratory data analysis and Matplotlib.</p><div class="flex flex-wrap gap-2 mt-4"><span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">EDA</span></div></article>
+          <article class="glass p-6 reveal"><div class="w-11 h-11 rounded-xl bg-violet/10 text-violet flex items-center justify-center text-xl"><i class="fa-solid fa-database"></i></div><h3 class="font-tech font-bold text-lg mt-4">SQL & Databases</h3><p class="text-xs text-slate-400 mt-2 leading-5">Practice with filtering, joins, aggregations, subqueries and analytical queries.</p><div class="flex flex-wrap gap-2 mt-4"><span class="tag">SELECT</span><span class="tag">JOIN</span><span class="tag">GROUP BY</span></div></article>
+          <article class="glass p-6 reveal"><div class="w-11 h-11 rounded-xl bg-emerald-400/10 text-emerald-300 flex items-center justify-center text-xl"><i class="fa-solid fa-chart-column"></i></div><h3 class="font-tech font-bold text-lg mt-4">Power BI</h3><p class="text-xs text-slate-400 mt-2 leading-5">Interactive dashboards, KPI cards, slicers, data modeling and report design.</p><div class="flex flex-wrap gap-2 mt-4"><span class="tag">DAX</span><span class="tag">Slicers</span><span class="tag">Visuals</span></div></article>
+          <article class="glass p-6 reveal"><div class="w-11 h-11 rounded-xl bg-amber-300/10 text-amber-200 flex items-center justify-center text-xl"><i class="fa-solid fa-file-excel"></i></div><h3 class="font-tech font-bold text-lg mt-4">Excel & Reporting</h3><p class="text-xs text-slate-400 mt-2 leading-5">Spreadsheet organization, formulas, lookups, pivot tables and reporting basics.</p><div class="flex flex-wrap gap-2 mt-4"><span class="tag">Pivot Tables</span><span class="tag">Lookups</span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section py-20 px-5 sm:px-8 lg:px-12">
+      <div class="max-w-6xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-5 mb-10 reveal"><div><p class="eyebrow mb-3">Selected work</p><h2 class="font-tech font-bold text-3xl sm:text-5xl">Featured Projects</h2><p class="text-slate-400 text-sm mt-4">Practical projects focused on data preparation, analysis and visualization.</p></div>
+          <div class="flex flex-wrap gap-2"><button class="filter-btn primary-btn rounded-full px-4 py-2 text-xs font-semibold" data-filter="all">All Projects</button><button class="filter-btn glass rounded-full px-4 py-2 text-xs font-semibold text-slate-300" data-filter="python">Python</button><button class="filter-btn glass rounded-full px-4 py-2 text-xs font-semibold text-slate-300" data-filter="powerbi">Power BI</button></div>
+        </div>
+        <div id="project-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- If Supabase is configured, published projects load here automatically.
+               Before setup, the original portfolio project cards are shown as a local preview. -->
+          <article class="project-card glass overflow-hidden reveal" data-category="python powerbi">
+            <div class="project-visual p-6 flex items-center justify-center relative overflow-hidden"><div class="absolute w-44 h-44 rounded-full border border-cyan/20"></div><div class="absolute w-32 h-32 rounded-full border border-violet/30"></div><div class="relative grid grid-cols-3 gap-2 items-end h-24"><span class="w-8 h-12 rounded-t bg-cyan/70"></span><span class="w-8 h-20 rounded-t bg-violet/70"></span><span class="w-8 h-16 rounded-t bg-emerald-300/70"></span></div><span class="absolute top-4 left-4 tag">01 / DATA ANALYTICS</span></div>
+            <div class="p-6"><div class="flex items-center justify-between gap-3"><span class="text-xs text-cyan font-mono">PYTHON · POWER BI</span><i class="fa-solid fa-train-subway text-slate-500"></i></div><h3 class="font-tech text-xl font-bold mt-3">Indian Railway Train & Passenger Analytics</h3><p class="text-sm text-slate-400 leading-6 mt-3">Cleaned and explored railway station and train-route records using Python and Pandas, then prepared a Power BI dataset for route analysis and interactive reporting.</p><div class="flex flex-wrap gap-2 mt-4"><span class="tag">Pandas</span><span class="tag">Data Cleaning</span><span class="tag">Power BI</span></div><div class="mt-6 pt-4 border-t border-white/10 text-xs text-slate-500 flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-300"></i> Portfolio project</div></div>
+          </article>
+          <article class="project-card glass overflow-hidden reveal" data-category="python">
+            <div class="project-visual p-6 flex items-center justify-center relative overflow-hidden"><div class="absolute inset-0 opacity-50" style="background:linear-gradient(135deg,transparent 48%,rgba(177,140,255,.18) 49%,transparent 50%),linear-gradient(45deg,transparent 48%,rgba(84,214,255,.15) 49%,transparent 50%);background-size:32px 32px"></div><div class="relative w-32 h-32 rounded-full border-[12px] border-violet/70 flex items-center justify-center"><i class="fa-solid fa-heart-pulse text-3xl text-cyan"></i></div><span class="absolute top-4 left-4 tag">02 / PREDICTIVE ANALYTICS</span></div>
+            <div class="p-6"><div class="flex items-center justify-between gap-3"><span class="text-xs text-violet font-mono">PYTHON · MACHINE LEARNING</span><i class="fa-solid fa-heart-pulse text-slate-500"></i></div><h3 class="font-tech text-xl font-bold mt-3">AI COVID-19 Risk Prediction</h3><p class="text-sm text-slate-400 leading-6 mt-3">A learning project exploring data preprocessing and a machine-learning workflow for risk prediction, with results presented through a simple application.</p><div class="flex flex-wrap gap-2 mt-4"><span class="tag">Pandas</span><span class="tag">Scikit-learn</span><span class="tag">Flask</span></div><div class="mt-6 pt-4 border-t border-white/10 text-xs text-slate-500 flex items-center gap-2"><i class="fa-solid fa-code text-cyan"></i> Learning project</div></div>
+          </article>
+          <article class="project-card glass overflow-hidden reveal" data-category="python">
+            <div class="project-visual p-6 flex items-center justify-center relative overflow-hidden"><div class="absolute inset-x-8 bottom-8 top-8 border border-white/10 rounded-xl"></div><div class="relative flex gap-3 items-end h-24"><span class="w-6 h-10 rounded-t bg-cyan/70"></span><span class="w-6 h-16 rounded-t bg-cyan/80"></span><span class="w-6 h-20 rounded-t bg-violet/80"></span><span class="w-6 h-14 rounded-t bg-emerald-300/70"></span><span class="w-6 h-24 rounded-t bg-pink/70"></span></div><span class="absolute top-4 left-4 tag">03 / DATA EXPLORATION</span></div>
+            <div class="p-6"><div class="flex items-center justify-between gap-3"><span class="text-xs text-emerald-300 font-mono">PYTHON · EDA</span><i class="fa-solid fa-chart-simple text-slate-500"></i></div><h3 class="font-tech text-xl font-bold mt-3">Exploratory Data Analysis</h3><p class="text-sm text-slate-400 leading-6 mt-3">A reusable analysis workflow to inspect dataset quality, handle missing values, summarize variables and communicate patterns with charts.</p><div class="flex flex-wrap gap-2 mt-4"><span class="tag">NumPy</span><span class="tag">Matplotlib</span><span class="tag">EDA</span></div><div class="mt-6 pt-4 border-t border-white/10 text-xs text-slate-500 flex items-center gap-2"><i class="fa-solid fa-flask text-violet"></i> Practice project</div></div>
+          </article>
+        </div>
+        <p class="text-xs text-slate-500 mt-6 text-center">Add your verified GitHub repository and dashboard links to each project before publishing.</p>
+      </div>
+    </section>
+
+    <section id="education" class="section py-20 px-5 sm:px-8 lg:px-12">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-12 reveal"><p class="eyebrow mb-3">My journey</p><h2 class="font-tech font-bold text-3xl sm:text-5xl">Education & Learning</h2></div>
+        <div class="max-w-3xl mx-auto space-y-5">
+          <article class="glass p-6 sm:p-7 flex gap-5 reveal"><div class="w-12 h-12 rounded-xl bg-cyan/10 border border-cyan/20 text-cyan flex items-center justify-center shrink-0"><i class="fa-solid fa-graduation-cap text-xl"></i></div><div><span class="tag">Completed · 2025</span><h3 class="font-tech text-lg font-bold mt-3">BBACA</h3><p class="text-sm text-slate-400 mt-1">CD Jain College of Commerce, Shrirampur</p><p class="text-sm text-slate-300 mt-3">CGPA: 8.25</p></div></article>
+          <article class="glass p-6 sm:p-7 flex gap-5 reveal"><div class="w-12 h-12 rounded-xl bg-violet/10 border border-violet/20 text-violet flex items-center justify-center shrink-0"><i class="fa-solid fa-laptop-code text-xl"></i></div><div><span class="tag">Currently learning</span><h3 class="font-tech text-lg font-bold mt-3">Data Science</h3><p class="text-sm text-slate-400 mt-1">Coursework · Pune</p><p class="text-sm text-slate-300 mt-3">Building practical skills in Python, SQL, data analysis, visualization and AI tools.</p></div></article>
+          <article class="glass p-6 sm:p-7 flex gap-5 reveal"><div class="w-12 h-12 rounded-xl bg-emerald-400/10 border border-emerald-300/20 text-emerald-300 flex items-center justify-center shrink-0"><i class="fa-solid fa-book-open text-xl"></i></div><div><span class="tag">Continuous practice</span><h3 class="font-tech text-lg font-bold mt-3">Self-directed projects & interview preparation</h3><p class="text-sm text-slate-400 mt-1">SQL · Python · Power BI · Excel · Communication</p><p class="text-sm text-slate-300 mt-3">Learning by building projects, revising concepts and practicing how to explain analytical findings clearly.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section py-20 px-5 sm:px-8 lg:px-12 border-t border-white/10">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-12 reveal"><p class="eyebrow mb-3">Let's connect</p><h2 class="font-tech font-bold text-3xl sm:text-5xl">Have an opportunity?</h2><p class="text-slate-400 text-sm mt-4 max-w-xl mx-auto">I’m interested in entry-level Data Analyst opportunities, internships and collaborative analytics projects.</p></div>
+        <div class="grid lg:grid-cols-5 gap-6 items-start">
+          <div class="lg:col-span-2 space-y-4 reveal">
+            <a href="mailto:YOUR_EMAIL@example.com" class="glass p-5 flex items-center gap-4 group"><div class="w-11 h-11 rounded-xl bg-cyan/10 text-cyan flex items-center justify-center"><i class="fa-regular fa-envelope"></i></div><div><p class="text-xs text-slate-500">EMAIL</p><p class="text-sm font-semibold group-hover:text-cyan">Add your email address</p></div></a>
+            <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="glass p-5 flex items-center gap-4 group"><div class="w-11 h-11 rounded-xl bg-violet/10 text-violet flex items-center justify-center"><i class="fa-brands fa-linkedin-in"></i></div><div><p class="text-xs text-slate-500">LINKEDIN</p><p class="text-sm font-semibold group-hover:text-cyan">Add your LinkedIn profile</p></div></a>
+            <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="glass p-5 flex items-center gap-4 group"><div class="w-11 h-11 rounded-xl bg-white/5 text-white flex items-center justify-center"><i class="fa-brands fa-github"></i></div><div><p class="text-xs text-slate-500">GITHUB</p><p class="text-sm font-semibold group-hover:text-cyan">Add your GitHub profile</p></div></a>
+            <div class="glass p-5 text-sm text-slate-400"><i class="fa-solid fa-location-dot text-pink mr-2"></i> Shrirampur / Pune, Maharashtra, India</div>
+          </div>
+          <div class="lg:col-span-3 glass p-6 sm:p-8 reveal">
+            <form id="contact-form" class="space-y-4">
+              <div class="grid sm:grid-cols-2 gap-4"><div><label for="name" class="block text-xs text-slate-400 mb-2">YOUR NAME</label><input id="name" name="name" required maxlength="100" autocomplete="name" class="w-full rounded-xl bg-black/25 border border-white/10 px-4 py-3 text-sm" placeholder="Your name"></div><div><label for="email" class="block text-xs text-slate-400 mb-2">EMAIL ADDRESS</label><input id="email" name="email" type="email" required maxlength="200" autocomplete="email" class="w-full rounded-xl bg-black/25 border border-white/10 px-4 py-3 text-sm" placeholder="you@example.com"></div></div>
+              <div><label for="message" class="block text-xs text-slate-400 mb-2">MESSAGE</label><textarea id="message" name="message" rows="5" required maxlength="3000" class="w-full rounded-xl bg-black/25 border border-white/10 px-4 py-3 text-sm resize-y" placeholder="Tell me about the opportunity or project..."></textarea></div>
+              <button type="submit" class="primary-btn rounded-xl w-full py-3 font-bold text-sm flex items-center justify-center gap-2"><i class="fa-regular fa-envelope"></i> Prepare Email Message</button>
+              <p id="form-status" class="text-xs text-slate-500" aria-live="polite">This form opens your email app. It does not send or store messages on this website.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="px-5 py-8 border-t border-white/10 text-center">
+    <p class="text-xs text-slate-500">© <span id="year"></span> Rohan Pujari · Built with curiosity, data and continuous learning.</p>
+    <a href="#home" class="inline-flex items-center gap-2 text-xs text-slate-400 hover:text-cyan mt-3">Back to top <i class="fa-solid fa-arrow-up"></i></a>
+    <a href="./admin.html" class="inline-flex items-center gap-2 text-xs text-slate-500 hover:text-cyan mt-3 ml-4"><i class="fa-solid fa-lock"></i> Owner login</a>
+  </footer>
+
+  <nav class="mobile-nav lg:hidden fixed bottom-3 left-3 right-3 z-40 glass px-2 py-3 flex justify-around rounded-2xl">
+    <a href="#about" class="nav-link flex flex-col items-center gap-1 text-[10px]"><i class="fa-regular fa-user text-base"></i>About</a>
+    <a href="#skills" class="nav-link flex flex-col items-center gap-1 text-[10px]"><i class="fa-solid fa-code text-base"></i>Skills</a>
+    <a href="#projects" class="nav-link flex flex-col items-center gap-1 text-[10px]"><i class="fa-solid fa-chart-column text-base"></i>Projects</a>
+    <a href="#education" class="nav-link flex flex-col items-center gap-1 text-[10px]"><i class="fa-solid fa-graduation-cap text-base"></i>Education</a>
+    <a href="#contact" class="nav-link flex flex-col items-center gap-1 text-[10px]"><i class="fa-regular fa-envelope text-base"></i>Contact</a>
+  </nav>
+
+  <script>
+    // Reveal sections as they enter the viewport; keep content visible if unsupported.
+    const revealObserver = ('IntersectionObserver' in window) ? new IntersectionObserver(entries => {
+      entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); revealObserver.unobserve(entry.target); } });
+    }, {threshold: 0.12}) : null;
+    document.querySelectorAll('.reveal').forEach(el => revealObserver ? revealObserver.observe(el) : el.classList.add('visible'));
+
+    // Project category filters.
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    filterButtons.forEach(button => button.addEventListener('click', () => {
+      const filter = button.dataset.filter;
+      filterButtons.forEach(b => {
+        b.classList.remove('primary-btn');
+        b.classList.add('glass', 'text-slate-300');
+      });
+      button.classList.add('primary-btn');
+      button.classList.remove('glass', 'text-slate-300');
+      document.querySelectorAll('#project-grid [data-category]').forEach(card => {
+        card.hidden = filter !== 'all' && !card.dataset.category.split(' ').includes(filter);
+      });
+    }));
+
+    // Contact form creates a prefilled email draft; no fake "sent" confirmation.
+    document.getElementById('contact-form').addEventListener('submit', event => {
+      event.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      if (!name || !email || !message) return;
+      const subject = encodeURIComponent('Portfolio enquiry from ' + name);
+      const body = encodeURIComponent('Name: ' + name + '\\nEmail: ' + email + '\\n\\nMessage:\\n' + message);
+      document.getElementById('form-status').textContent = 'Your email app should open with the message prepared. If it does not, email details have not been sent.';
+      window.location.href = 'mailto:YOUR_EMAIL@example.com?subject=' + subject + '&body=' + body;
+    });
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Active navigation highlighting.
+    const sections = document.querySelectorAll('main section[id]');
+    if ('IntersectionObserver' in window) {
+      const sectionObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            document.querySelectorAll('.nav-link').forEach(link => link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id));
+          }
+        });
+      }, {rootMargin:'-25% 0px -60% 0px'});
+      sections.forEach(section => sectionObserver.observe(section));
+    }
+
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./supabase-config.js"></script>
+  <script>
+    // When configured, public cards come from the database. Without configuration,
+    // the original static cards remain visible so the local preview still works.
+    (async function loadPublishedProjects() {
+      if (!window.PORTFOLIO_CONFIG || !window.PORTFOLIO_CONFIG.url ||
+          window.PORTFOLIO_CONFIG.url.includes('YOUR_SUPABASE_URL') ||
+          !window.PORTFOLIO_CONFIG.anonKey ||
+          window.PORTFOLIO_CONFIG.anonKey.includes('YOUR_SUPABASE_ANON_KEY') ||
+          !window.supabase) return;
+
+      const { createClient } = window.supabase;
+      const client = createClient(window.PORTFOLIO_CONFIG.url, window.PORTFOLIO_CONFIG.anonKey);
+      const grid = document.getElementById('project-grid');
+      try {
+        const { data, error } = await client.from('projects')
+          .select('id,title,description,category,technologies,image_url,github_url,demo_url,created_at')
+          .eq('is_published', true)
+          .order('created_at', { ascending: false });
+        if (error) throw error;
+        grid.replaceChildren();
+        if (!data || data.length === 0) {
+          grid.innerHTML = '<p class="text-sm text-slate-400">Projects are being updated. Please check back soon.</p>';
+          return;
+        }
+        const safeUrl = (value) => {
+          if (!value) return '';
+          try { const u = new URL(value); return ['http:', 'https:'].includes(u.protocol) ? u.href : ''; }
+          catch { return ''; }
+        };
+        const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, ch => ({
+          '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+        }[ch]));
+        for (const project of data) {
+          const category = (project.category || 'other').toLowerCase();
+          const imageUrl = safeUrl(project.image_url);
+          const githubUrl = safeUrl(project.github_url);
+          const demoUrl = safeUrl(project.demo_url);
+          const technologies = String(project.technologies || '').split(',').map(x => x.trim()).filter(Boolean).slice(0, 12);
+          const article = document.createElement('article');
+          article.className = 'project-card glass overflow-hidden reveal';
+          article.dataset.category = category;
+          const visual = imageUrl
+            ? `<div class="project-visual overflow-hidden"><img src="${escapeHtml(imageUrl)}" alt="${escapeHtml(project.title)} preview" loading="lazy" class="w-full h-44 object-cover"></div>`
+            : `<div class="project-visual p-6 flex items-center justify-center relative overflow-hidden"><div class="absolute w-40 h-40 rounded-full border border-cyan/20"></div><i class="fa-solid fa-chart-column text-5xl text-cyan relative"></i></div>`;
+          const tags = technologies.map(t => `<span class="tag">${escapeHtml(t)}</span>`).join('');
+          const links = [
+            githubUrl ? `<a class="primary-btn rounded-lg px-3 py-2 text-xs font-semibold" href="${escapeHtml(githubUrl)}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github mr-1"></i> Code</a>` : '',
+            demoUrl ? `<a class="glass rounded-lg px-3 py-2 text-xs font-semibold" href="${escapeHtml(demoUrl)}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square mr-1"></i> Live demo</a>` : ''
+          ].filter(Boolean).join('');
+          article.innerHTML = `${visual}<div class="p-6">
+            <div class="flex items-center justify-between gap-3"><span class="text-xs text-cyan font-mono">${escapeHtml(category.toUpperCase())}</span><i class="fa-solid fa-layer-group text-slate-500"></i></div>
+            <h3 class="font-tech text-xl font-bold mt-3">${escapeHtml(project.title)}</h3>
+            <p class="text-sm text-slate-400 leading-6 mt-3 whitespace-pre-line">${escapeHtml(project.description)}</p>
+            <div class="flex flex-wrap gap-2 mt-4">${tags}</div>
+            ${links ? `<div class="mt-6 pt-4 border-t border-white/10 flex flex-wrap gap-2">${links}</div>` : ''}
+          </div>`;
+          grid.appendChild(article);
+          if (window.IntersectionObserver) {
+            requestAnimationFrame(() => article.classList.add('visible'));
+          } else article.classList.add('visible');
+        }
+        // Re-bind category filters for database-rendered cards.
+        document.querySelectorAll('.filter-btn').forEach(button => {
+          button.addEventListener('click', () => {
+            const filter = button.dataset.filter;
+            document.querySelectorAll('#project-grid [data-category]').forEach(card => {
+              const cats = card.dataset.category.split(/[ ,]+/);
+              card.hidden = filter !== 'all' && !cats.includes(filter);
+            });
+          });
+        });
+      } catch (err) {
+        console.error('Unable to load projects:', err.message);
+        // Keep static cards as fallback if database setup is incomplete.
+      }
+    })();
+  </script>
+</body>
+</html>

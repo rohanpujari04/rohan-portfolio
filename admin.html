@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#070914">
+  <title>Owner Admin | Rohan Pujari Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#070914;color:#eef2ff;font-family:'Plus Jakarta Sans',sans-serif}
+    .ambient{position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 10% 10%,rgba(22,139,212,.16),transparent 35%),radial-gradient(circle at 90% 35%,rgba(113,56,184,.16),transparent 35%),#070914}
+    .glass{background:linear-gradient(135deg,rgba(255,255,255,.065),rgba(255,255,255,.018)),rgba(13,17,32,.88);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(18px);border-radius:20px;box-shadow:0 18px 48px rgba(0,0,0,.22)}
+    .field{width:100%;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:12px 14px;color:#f8fafc;font-size:14px}
+    .field:focus{outline:none;border-color:rgba(84,214,255,.65);box-shadow:0 0 0 3px rgba(84,214,255,.08)}
+    .btn{border:1px solid rgba(84,214,255,.4);background:linear-gradient(120deg,rgba(84,214,255,.2),rgba(177,140,255,.2));border-radius:12px;padding:11px 15px;font-weight:700;font-size:13px}
+    .btn:disabled{opacity:.5;cursor:not-allowed}.muted{color:#9ca8bd}.mono{font-family:'JetBrains Mono',monospace}
+    label{display:block;color:#aab4ca;font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:7px}
+  </style>
+</head>
+<body>
+<div class="ambient"></div>
+<header class="max-w-6xl mx-auto px-4 sm:px-6 py-5 flex items-center justify-between gap-4">
+  <a href="../rohan_data_analyst_portfolio.html" class="font-bold text-sm text-slate-200"><i class="fa-solid fa-arrow-left text-cyan-300 mr-2"></i> Portfolio</a>
+  <span class="mono text-[10px] tracking-widest text-cyan-300">PRIVATE OWNER AREA</span>
+</header>
+
+<main class="max-w-6xl mx-auto px-4 sm:px-6 pb-16">
+  <section id="setup-warning" class="glass p-5 mb-6 hidden">
+    <h2 class="font-bold text-amber-200"><i class="fa-solid fa-triangle-exclamation mr-2"></i> Setup required</h2>
+    <p class="text-sm muted mt-2">Check that firebase-config.js is in this same folder and exports <code>auth</code> and <code>db</code>. Also replace the owner UID placeholder in this page.</p>
+  </section>
+
+  <section id="auth-panel" class="max-w-md mx-auto mt-10 glass p-6 sm:p-8">
+    <div class="w-12 h-12 rounded-2xl bg-cyan-400/10 border border-cyan-300/20 text-cyan-300 flex items-center justify-center text-xl"><i class="fa-solid fa-lock"></i></div>
+    <p class="mono text-[10px] tracking-[.18em] text-cyan-300 mt-6">OWNER AUTHENTICATION</p>
+    <h1 class="font-bold text-2xl mt-2">Sign in to your admin panel</h1>
+    <p class="text-sm muted mt-3 leading-6">Only the configured owner account can manage projects. There is no public sign-up form on this page.</p>
+
+    <form id="login-form" class="space-y-4 mt-6">
+      <div><label for="login-email">Owner email</label><input id="login-email" class="field" type="email" autocomplete="username" required maxlength="254" placeholder="Your Firebase Auth email"></div>
+      <div><label for="login-password">Password</label><input id="login-password" class="field" type="password" autocomplete="current-password" required maxlength="256" placeholder="Your password"></div>
+      <button id="login-button" class="btn w-full" type="submit"><i class="fa-solid fa-right-to-bracket mr-2"></i> Secure sign in</button>
+    </form>
+
+    <div class="mt-4">
+      <button type="button" id="forgot-password-btn" class="text-sm text-cyan-300 hover:text-white">Forgot Password?</button>
+      <form id="forgot-form" class="hidden space-y-3 mt-4">
+        <label for="recovery-email">Registered email</label>
+        <input id="recovery-email" class="field" type="email" required placeholder="Enter your registered email">
+        <button class="btn w-full" type="submit">Send Password Reset Link</button>
+        <button type="button" id="cancel-forgot" class="text-xs muted">Back to sign in</button>
+        <p id="forgot-message" class="text-sm muted" role="status"></p>
+      </form>
+    </div>
+    <p id="auth-status" class="text-sm muted mt-4" role="status" aria-live="polite"></p>
+  </section>
+
+  <section id="dashboard" class="hidden">
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mt-8 mb-7">
+      <div><p class="mono text-[10px] tracking-widest text-cyan-300">CONTENT MANAGEMENT</p><h1 class="font-bold text-3xl mt-2">Project dashboard</h1><p id="signed-in-as" class="text-sm muted mt-2"></p></div>
+      <div class="flex flex-wrap gap-2"><button id="new-project" class="btn"><i class="fa-solid fa-plus mr-2"></i> Add project</button><button id="logout-button" class="glass px-4 py-3 text-sm"><i class="fa-solid fa-right-from-bracket mr-2"></i> Sign out</button></div>
+    </div>
+    <p id="dashboard-status" class="text-sm muted mb-5" role="status" aria-live="polite"></p>
+    <div class="grid lg:grid-cols-[1.1fr_.9fr] gap-6 items-start">
+      <section class="glass p-5 sm:p-6">
+        <div class="flex items-center justify-between gap-3 mb-4"><h2 class="font-bold text-lg">Your projects</h2><span id="project-count" class="mono text-xs muted">0 projects</span></div>
+        <div id="project-list" class="space-y-3"><p class="text-sm muted">Loading projects…</p></div>
+      </section>
+      <section id="editor-panel" class="glass p-5 sm:p-6">
+        <div class="flex items-center justify-between gap-3"><h2 id="editor-heading" class="font-bold text-lg">Add a project</h2><button id="reset-form" class="text-xs muted hover:text-white" type="button">Clear form</button></div>
+        <form id="project-form" class="space-y-4 mt-5">
+          <input id="project-id" type="hidden">
+          <div><label for="title">Project title *</label><input id="title" class="field" required maxlength="120" placeholder="e.g. Indian Railway Analytics"></div>
+          <div><label for="description">Description *</label><textarea id="description" class="field" rows="4" required maxlength="2000" placeholder="What problem does it solve? What did you build?"></textarea></div>
+          <div><label for="category">Category *</label><select id="category" class="field" required><option value="python">Python</option><option value="powerbi">Power BI</option><option value="sql">SQL</option><option value="excel">Excel</option><option value="machine-learning">Machine Learning</option><option value="data-science">Data Science</option><option value="other">Other</option></select></div>
+          <div><label for="technologies">Technologies (comma-separated)</label><input id="technologies" class="field" maxlength="300" placeholder="Python, Pandas, Power BI"></div>
+          <div><label for="image-url">Project image URL (optional)</label><input id="image-url" class="field" type="url" maxlength="1000" placeholder="https://..."></div>
+          <div><label for="github-url">GitHub repository URL (optional)</label><input id="github-url" class="field" type="url" maxlength="1000" placeholder="https://github.com/you/project"></div>
+          <div><label for="demo-url">Live demo / dashboard URL (optional)</label><input id="demo-url" class="field" type="url" maxlength="1000" placeholder="https://..."></div>
+          <label class="flex items-center gap-3 normal-case tracking-normal text-sm text-slate-200"><input id="published" type="checkbox" class="accent-cyan-300 w-4 h-4"> Publish this project on the public portfolio</label>
+          <button id="save-project" class="btn w-full" type="submit"><i class="fa-solid fa-floppy-disk mr-2"></i> Save project</button>
+          <p class="text-xs muted leading-5">Save as draft first if needed. Only published projects should appear publicly. This version stores an image URL; it does not upload image files.</p>
+        </form>
+      </section>
+    </div>
+  </section>
+</main>
+
+<script type="module">
+import { auth, db } from "./firebase-config.js";
+import {
+  signInWithEmailAndPassword, sendPasswordResetEmail,
+  onAuthStateChanged, signOut
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import {
+  collection, addDoc, getDocs, doc, updateDoc, deleteDoc,
+  serverTimestamp, query, orderBy
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+// IMPORTANT: Replace this string with the Firebase Authentication owner's UID.
+const OWNER_UID = "pN266bNFvBS8guER2MNetlvrmph2";
+
+const $ = (id) => document.getElementById(id);
+let currentUser = null;
+
+const setStatus = (message, isError = false) => {
+  $("dashboard-status").textContent = message;
+  $("dashboard-status").className = "text-sm mb-5 " + (isError ? "text-rose-300" : "muted");
+  $("auth-status").textContent = message;
+  $("auth-status").className = "text-sm mt-4 " + (isError ? "text-rose-300" : "muted");
+};
+
+const safeExternalUrl = (raw) => {
+  if (!raw) return null;
+  const url = new URL(raw);
+  if (!["https:", "http:"].includes(url.protocol)) {
+    throw new Error("Links must begin with http:// or https://");
+  }
+  return url.href;
+};
+
+function resetForm() {
+  $("project-form").reset();
+  $("project-id").value = "";
+  $("published").checked = false;
+  $("editor-heading").textContent = "Add a project";
+  $("save-project").innerHTML = '<i class="fa-solid fa-floppy-disk mr-2"></i> Save project';
+}
+
+function showDashboard(user) {
+  $("auth-panel").classList.add("hidden");
+  $("dashboard").classList.remove("hidden");
+  $("signed-in-as").textContent = "Signed in as " + (user.email || "owner");
+}
+
+function showLogin() {
+  $("dashboard").classList.add("hidden");
+  $("auth-panel").classList.remove("hidden");
+}
+
+function renderProjects(projects) {
+  $("project-count").textContent = `${projects.length} project${projects.length === 1 ? "" : "s"}`;
+  const list = $("project-list");
+  list.replaceChildren();
+
+  if (!projects.length) {
+    const empty = document.createElement("p");
+    empty.className = "text-sm muted";
+    empty.textContent = "No projects yet. Use the form to add your first one.";
+    list.append(empty);
+    return;
+  }
+
+  for (const p of projects) {
+    const item = document.createElement("article");
+    item.className = "rounded-xl border border-white/10 bg-white/[.025] p-4";
+    const heading = document.createElement("div");
+    heading.className = "flex items-start justify-between gap-3";
+    const info = document.createElement("div");
+    info.className = "min-w-0";
+    const title = document.createElement("h3");
+    title.className = "font-semibold text-sm break-words";
+    title.textContent = p.title || "Untitled project";
+    const meta = document.createElement("p");
+    meta.className = "text-xs muted mt-2";
+    meta.textContent = `${p.category || "other"} · ${p.is_published ? "Published" : "Draft"}`;
+    info.append(title, meta);
+
+    const actions = document.createElement("div");
+    actions.className = "flex shrink-0 gap-2";
+    const edit = document.createElement("button");
+    edit.type = "button";
+    edit.className = "glass px-3 py-2 text-xs";
+    edit.textContent = "Edit";
+    edit.addEventListener("click", () => fillForm(p));
+
+    const del = document.createElement("button");
+    del.type = "button";
+    del.className = "glass px-3 py-2 text-xs text-rose-300";
+    del.textContent = "Delete";
+    del.addEventListener("click", async () => {
+      if (!confirm(`Delete "${p.title}" permanently?`)) return;
+      try {
+        await deleteDoc(doc(db, "projects", p.id));
+        setStatus("Project deleted.");
+        await loadProjects();
+      } catch (error) {
+        setStatus("Delete failed: " + error.message, true);
+      }
+    });
+
+    actions.append(edit, del);
+    heading.append(info, actions);
+    item.append(heading);
+    list.append(item);
+  }
+}
+
+function fillForm(p) {
+  $("project-id").value = p.id;
+  $("title").value = p.title || "";
+  $("description").value = p.description || "";
+  $("category").value = p.category || "other";
+  $("technologies").value = p.technologies || "";
+  $("image-url").value = p.image_url || "";
+  $("github-url").value = p.github_url || "";
+  $("demo-url").value = p.demo_url || "";
+  $("published").checked = Boolean(p.is_published);
+  $("editor-heading").textContent = "Edit project";
+  $("save-project").innerHTML = '<i class="fa-solid fa-floppy-disk mr-2"></i> Update project';
+  $("editor-panel").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+async function loadProjects() {
+  try {
+    const projectsQuery = query(collection(db, "projects"), orderBy("created_at", "desc"));
+    const snapshot = await getDocs(projectsQuery);
+    const projects = snapshot.docs.map((item) => ({ id: item.id, ...item.data() }));
+    renderProjects(projects);
+  } catch (error) {
+    setStatus("Could not load projects: " + error.message, true);
+  }
+}
+
+async function verifyOwner(user) {
+  if (!user || user.uid !== OWNER_UID || OWNER_UID.startsWith("PASTE_")) {
+    await signOut(auth);
+    currentUser = null;
+    showLogin();
+    setStatus("Access denied. Check the configured Firebase Owner UID.", true);
+    return false;
+  }
+  currentUser = user;
+  showDashboard(user);
+  await loadProjects();
+  return true;
+}
+
+$("login-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (OWNER_UID.startsWith("PASTE_")) {
+    setStatus("First add your Firebase Owner UID in admin.html.", true);
+    return;
+  }
+  $("login-button").disabled = true;
+  setStatus("Signing in…");
+  try {
+    const credential = await signInWithEmailAndPassword(
+      auth, $("login-email").value.trim(), $("login-password").value
+    );
+    await verifyOwner(credential.user);
+  } catch (error) {
+    setStatus("Sign-in failed: " + error.message, true);
+  } finally {
+    $("login-button").disabled = false;
+  }
+});
+
+$("forgot-password-btn").addEventListener("click", () => {
+  $("forgot-form").classList.toggle("hidden");
+  $("forgot-message").textContent = "";
+  $("recovery-email").value = $("login-email").value.trim();
+});
+$("cancel-forgot").addEventListener("click", () => $("forgot-form").classList.add("hidden"));
+
+$("forgot-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  $("forgot-message").textContent = "Sending reset link…";
+  try {
+    await sendPasswordResetEmail(auth, $("recovery-email").value.trim());
+    $("forgot-message").textContent = "Password reset email sent. Check your inbox.";
+  } catch (error) {
+    $("forgot-message").textContent = "Could not send reset email: " + error.message;
+  }
+});
+
+$("logout-button").addEventListener("click", async () => {
+  await signOut(auth);
+  currentUser = null;
+  resetForm();
+  showLogin();
+  setStatus("Signed out.");
+});
+
+$("new-project").addEventListener("click", () => {
+  resetForm();
+  $("editor-panel").scrollIntoView({ behavior: "smooth" });
+});
+$("reset-form").addEventListener("click", resetForm);
+
+$("project-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (!currentUser || currentUser.uid !== OWNER_UID) {
+    setStatus("Owner authentication required.", true);
+    return;
+  }
+
+  const title = $("title").value.trim();
+  const description = $("description").value.trim();
+  if (!title || !description) {
+    setStatus("Title and description are required.", true);
+    return;
+  }
+
+  let imageUrl, githubUrl, demoUrl;
+  try {
+    imageUrl = safeExternalUrl($("image-url").value.trim());
+    githubUrl = safeExternalUrl($("github-url").value.trim());
+    demoUrl = safeExternalUrl($("demo-url").value.trim());
+  } catch (error) {
+    setStatus(error.message, true);
+    return;
+  }
+
+  const record = {
+    title,
+    description,
+    category: $("category").value,
+    technologies: $("technologies").value.trim().slice(0, 300),
+    image_url: imageUrl,
+    github_url: githubUrl,
+    demo_url: demoUrl,
+    is_published: $("published").checked,
+    updated_at: serverTimestamp()
+  };
+
+  $("save-project").disabled = true;
+  const id = $("project-id").value;
+  try {
+    if (id) {
+      await updateDoc(doc(db, "projects", id), record);
+      setStatus("Project updated.");
+    } else {
+      record.created_at = serverTimestamp();
+      await addDoc(collection(db, "projects"), record);
+      setStatus("Project added.");
+    }
+    resetForm();
+    await loadProjects();
+  } catch (error) {
+    setStatus("Save failed: " + error.message, true);
+  } finally {
+    $("save-project").disabled = false;
+  }
+});
+
+onAuthStateChanged(auth, async (user) => {
+  if (!user) {
+    currentUser = null;
+    showLogin();
+    return;
+  }
+  await verifyOwner(user);
+});
+
+if (OWNER_UID.startsWith("PASTE_")) {
+  $("setup-warning").classList.remove("hidden");
+}
+</script>
+</body>
+</html>
